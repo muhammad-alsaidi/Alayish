@@ -15,10 +15,12 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - run: npm ci
-      - run: npm run build
-      - run: npx cap sync android
-      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - name: Install deps
+        run: npm install --legacy-peer-deps
+      - name: Sync Android
+        run: npx cap sync android
+      - name: Build APK
+        run: cd android && chmod +x gradlew && ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
         with:
           name: Alayish-APK
